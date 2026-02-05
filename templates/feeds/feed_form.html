@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+{% load static %}
+{% load widget_tweaks %}
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Create Feed | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'base/css-js.html' %}
+    
+    <!-- CKEditor 5 CSS -->
+    <link rel="stylesheet" href="{% static 'django_ckeditor_5/dist/styles.css' %}">
+    
+    <style>
+        /* Custom styles for CKEditor */
+        .django-ckeditor5-widget {
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+        }
+        
+        .ck.ck-editor__main>.ck-editor__editable {
+            min-height: 300px;
+        }
+        
+        .ck.ck-editor {
+            --ck-border-radius: 0.375rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="layout-wrapper">
+        {% include 'base/headers.html' %}
+        {% include 'base/search_modal.html' %}
+        {% include 'base/sidebar.html' %}
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <!-- Breadcrumb -->
+                <div class="main-breadcrumb d-flex align-items-center my-3 position-relative">
+                    <h2 class="breadcrumb-title mb-0 flex-grow-1 fs-14">Feeds</h2>
+                    <div class="flex-shrink-0">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-end mb-0">
+                                <li class="breadcrumb-item"><a href="{% url 'dashboard:dashboard' %}">Dashboard</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Create Feed</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Feed Form Card -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-h-100">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Add New Feed</h5>
+                            </div>
+                            <div class="card-body">
+                                <form method="post" enctype="multipart/form-data" novalidate>
+                                    {% csrf_token %}
+
+                                    {% for field in form %}
+                                        <div class="mb-4">
+                                            {% if field.field.widget.input_type == "checkbox" %}
+                                                <div class="form-check">
+                                                    {% render_field field class="form-check-input" %}
+                                                    <label class="form-check-label">{{ field.label }}</label>
+                                                    {% if field.errors %}
+                                                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            {% elif field.name == 'content' %}
+                                                <!-- Special handling for CKEditor field -->
+                                                <label class="form-label">{{ field.label }}</label>
+                                                {% render_field field class="form-control django-ckeditor5-widget" %}
+                                                {% if field.errors %}
+                                                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                                {% endif %}
+                                                {% if field.help_text %}
+                                                    <div class="form-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                            {% elif field.name == 'image' %}
+                                                <!-- Image upload field -->
+                                                <label class="form-label">{{ field.label }}</label>
+                                                {% render_field field class="form-control" %}
+                                                {% if field.errors %}
+                                                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                                {% endif %}
+                                                {% if field.help_text %}
+                                                    <div class="form-text">{{ field.help_text }}</div>
+                                                {% endif %}
+                                            {% else %}
+                                                <!-- Regular fields -->
+                                                <label class="form-label">{{ field.label }}</label>
+                                                {% render_field field class="form-control" %}
+                                                {% if field.errors %}
+                                                    <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                                {% endif %}
+                                            {% endif %}
+                                        </div>
+                                    {% endfor %}
+
+                                    <div class="mt-4">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="ri-add-line me-1"></i> Create Feed
+                                        </button>
+                                        <a href="{% url 'dashboard:list' %}" class="btn btn-secondary ms-2">
+                                            Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        {% include 'base/footer.html' %}
+    </div><!-- End layout-wrapper -->
+
+    <!-- CKEditor 5 JS -->
+    <script src="{% static 'django_ckeditor_5/dist/bundle.js' %}"></script>
+    
+    <script>
+        // Initialize CKEditor if needed
+        document.addEventListener('DOMContentLoaded', function() {
+            // You can add custom CKEditor initialization here if needed
+            console.log('CKEditor should be auto-initialized');
+            
+            // Optional: Custom file upload handling
+            ClassicEditor
+                .create( document.querySelector( '.django-ckeditor5-widget' ) )
+                .then( editor => {
+                    console.log( 'Editor was initialized', editor );
+                } )
+                .catch( error => {
+                    console.error( error );
+                } );
+        });
+    </script>
+
+</body>
+</html>

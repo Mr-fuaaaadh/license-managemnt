@@ -1,0 +1,99 @@
+{% load static %}
+<header class="app-header" id="appHeader">
+    <div class="container-fluid w-100">
+        <div class="d-flex justify-content-between align-items-center">
+
+            <!-- LEFT SECTION -->
+            <div class="d-flex align-items-center gap-2 flex-grow-1">
+
+                <!-- Logo -->
+                <a href="{% url 'dashboard:dashboard' %}"
+                   class="align-items-end logo-main d-none d-md-flex me-3">
+                    <!-- <img height="35" width="34" class="logo-dark"
+                         src="{% static 'assets/images/logo-md.png' %}" alt="Logo">
+                    <h3 class="text-body-emphasis fw-bolder mb-0 ms-1">Urbix</h3> -->
+                </a>
+
+                <!-- Sidebar Toggle -->
+                <button type="button" class="vertical-toggle btn header-btn"
+                        id="toggleSidebar" aria-label="Toggle Sidebar">
+                    <i class="bi bi-arrow-bar-left header-icon"></i>
+                </button>
+
+                <!-- Horizontal Toggle -->
+                <button type="button"
+                        class="horizontal-toggle btn header-btn d-none"
+                        id="toggleHorizontal"
+                        aria-label="Toggle Menu">
+                    <i class="ri-menu-2-line header-icon"></i>
+                </button>
+
+                <!-- SEARCH BAR (FULL WIDTH) -->
+                <div class="form-icon right d-none d-md-flex flex-grow-1 mx-3"
+                     data-bs-toggle="modal"
+                     data-bs-target="#searchModal">
+
+                    <input type="text"
+                           class="form-control form-control-icon bg-transparent rounded-pill w-100"
+                           id="Search"
+                           placeholder="Search..."
+                           readonly>
+
+                    <div class="search-btn">
+                        <div>
+                            <i class="ri-search-line text-muted fs-16"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-light-subtle text-muted">CTRL + D</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SECTION -->
+            <div class="flex-shrink-0 d-flex align-items-center gap-4">
+
+                <!-- PROFILE DROPDOWN -->
+                <div class="dropdown pe-dropdown-mega d-none d-md-block">
+                    <button class="header-profile-btn btn gap-1 text-start"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        <div class="d-none d-xl-block pe-2">
+                            <span class="d-block mb-0 fs-12 fw-semibold">
+                                {{ request.user.get_full_name|default:request.user.username }}
+                            </span>
+                            <span class="d-block mb-0 fs-10 text-muted">
+                                {{ request.user.email }}
+                            </span>
+                        </div>
+
+                        <span class="header-btn btn position-relative">
+                            {% if request.user.profile_image %}
+                                <img src="{{ request.user.profile_image.url }}"
+                                     class="img-fluid rounded-circle" alt="Avatar">
+                            {% else %}
+                                <img src="{% static 'assets/images/avatar/avatar-3.jpg' %}"
+                                     class="img-fluid rounded-circle" alt="Avatar">
+                            {% endif %}
+                        </span>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-mega-sm header-dropdown-menu p-3">
+                        <ul class="list-unstyled mb-0">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'oem:logout' %}">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</header>

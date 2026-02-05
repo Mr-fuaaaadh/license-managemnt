@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Create Order</title>
+</head>
+
+<body>
+    <div id="layout-wrapper">
+
+        {% include 'base/headers.html' %}
+        {% include 'base/sidebar.html' %}
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <h4 class="mb-3">Create Order</h4>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <!-- CUSTOMER & OEM -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Customer & OEM</h6>
+                        </div>
+                        <div class="card-body row g-3">
+
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    Customer <span class="text-danger">*</span>
+                                </label>
+                                <select name="customer" class="form-control" required>
+                                    <option value="">Select Customer</option>
+                                    {% for customer in customers %}
+                                    <option value="{{ customer.id }}">
+                                        {{ customer.get_full_name|default:customer.username }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                <div class="invalid-feedback">Please select a customer</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    OEM <span class="text-danger">*</span>
+                                </label>
+                                <select name="oem" id="oemSelect" class="form-control" required>
+                                    <option value="">Select OEM</option>
+                                    {% for oem in oems %}
+                                    <option value="{{ oem.id }}">{{ oem.get_full_name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <div class="invalid-feedback">Please select an OEM</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- LICENSE ITEMS -->
+                    <h6 class="mb-2 text-primary">Licenses</h6>
+
+                    <table class="table table-bordered align-middle" id="licenseTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>License <span class="text-danger">*</span></th>
+                                <th width="100">Qty</th>
+                                <th width="140">Price</th>
+                                <th width="140">Total</th>
+                                <th width="50"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <select name="license_id[]" class="form-control license-select" required>
+                                        <option value="">Select License</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" name="quantity[]" value="1" min="1" class="form-control qty"
+                                        required>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control price bg-light" readonly>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control row-total bg-light fw-semibold" readonly>
+                                </td>
+                                <td class="text-center">
+                                    <button type="button" class="btn btn-outline-danger btn-sm remove-row">×</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                    <button type="button" class="btn btn-light mb-3" id="addRow">
+                        ➕ Add License
+                    </button>
+
+                    <!-- TOTAL -->
+                    <div class="card mb-4">
+                        <div class="card-body text-end">
+                            <h5 class="mb-0">
+                                Total Amount:
+                                <span class="text-primary fw-bold">
+                                    ₹ <span id="grandTotal">0.00</span>
+                                </span>
+                            </h5>
+                        </div>
+                    </div>
+
+
+                    <!-- SHIPPING -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6 class="mb-0">Shipping Details</h6>
+                        </div>
+                        <div class="card-body row g-3">
+
+                            <div class="col-md-6">
+                                <input type="text" name="shipping_name" class="form-control"
+                                    placeholder="Recipient Name *" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="tel" name="shipping_phone" class="form-control" placeholder="Phone *"
+                                    required pattern="[0-9]{10}">
+                            </div>
+
+                            <div class="col-md-6">
+                                <input type="text" name="shipping_country" class="form-control" placeholder="Country *"
+                                    required>
+                            </div>
+
+                            <div class="col-md-12">
+                                <textarea name="shipping_address" rows="2" class="form-control"
+                                    placeholder="Shipping Address *" required></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-primary">
+                            Create Order
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </main>
+
+        {% include 'base/footer.html' %}
+    </div>
+
+    <!-- JS -->
+    <script>
+        let licenseData = {};
+
+        /* ===============================
+           LOAD LICENSES WHEN OEM CHANGES
+        ================================ */
+        document.getElementById("oemSelect").addEventListener("change", function () {
+            const oemId = this.value;
+            if (!oemId) return;
+
+            fetch(`/orders/ajax/licenses/?oem_id=${oemId}`)
+                .then(response => response.json())
+                .then(data => {
+                    licenseData = {};
+
+                    document.querySelectorAll(".license-select").forEach(select => {
+                        select.innerHTML = '<option value="">Select License</option>';
+                    });
+
+                    data.forEach(item => {
+                        licenseData[item.id] = item;
+
+                        document.querySelectorAll(".license-select").forEach(select => {
+                            const option = document.createElement("option");
+                            option.value = item.id;
+                            option.textContent =
+                                `${item.license_name} (${item.validity_days} days)`;
+                            select.appendChild(option);
+                        });
+                    });
+                });
+        });
+
+        /* ===============================
+           LICENSE CHANGE
+        ================================ */
+        document.addEventListener("change", function (e) {
+            if (e.target.classList.contains("license-select")) {
+                const row = e.target.closest("tr");
+                const licenseId = e.target.value;
+
+                if (licenseId && licenseData[licenseId]) {
+                    row.querySelector(".price").value =
+                        licenseData[licenseId].selling_price;
+                } else {
+                    row.querySelector(".price").value = "";
+                }
+
+                calculateTotals();
+            }
+        });
+
+        /* ===============================
+           QTY CHANGE
+        ================================ */
+        document.addEventListener("input", function (e) {
+            if (e.target.classList.contains("qty")) {
+                calculateTotals();
+            }
+        });
+
+        /* ===============================
+           ADD ROW
+        ================================ */
+        document.getElementById("addRow").addEventListener("click", function () {
+            const tbody = document.querySelector("#licenseTable tbody");
+            const newRow = tbody.rows[0].cloneNode(true);
+
+            newRow.querySelector(".license-select").value = "";
+            newRow.querySelector(".qty").value = 1;
+            newRow.querySelector(".price").value = "";
+            newRow.querySelector(".row-total").value = "";
+
+            tbody.appendChild(newRow);
+        });
+
+        /* ===============================
+           REMOVE ROW
+        ================================ */
+        document.addEventListener("click", function (e) {
+            if (e.target.classList.contains("remove-row")) {
+                const tbody = document.querySelector("#licenseTable tbody");
+                if (tbody.rows.length > 1) {
+                    e.target.closest("tr").remove();
+                    calculateTotals();
+                }
+            }
+        });
+
+        /* ===============================
+           TOTAL CALCULATION (🔥 FIX)
+        ================================ */
+        function calculateTotals() {
+            let grandTotal = 0;
+
+            document.querySelectorAll("#licenseTable tbody tr").forEach(row => {
+                const qty = parseFloat(row.querySelector(".qty").value) || 0;
+                const price = parseFloat(row.querySelector(".price").value) || 0;
+                const total = qty * price;
+
+                row.querySelector(".row-total").value = total.toFixed(2);
+                grandTotal += total;
+            });
+
+            document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+        }
+    </script>
+
+
+
+</body>
+
+</html>

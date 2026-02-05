@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Add OEM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    {% block css %}{% endblock css %}
+</head>
+
+<body>
+    <!--begin::App-->
+    <div id="layout-wrapper">
+
+        <!-- Header -->
+        {% include 'base/headers.html' %}
+
+        <!-- Search Modal -->
+        {% include 'base/search_modal.html' %}
+
+        <!-- Sidebar -->
+        {% include 'base/sidebar.html' %}
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-h-100">
+
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">Update OEM</h5>
+                                <a href="{% url 'oem:oem_list' %}" class="btn btn-light">
+                                    ← Back to List
+                                </a>
+                            </div>
+
+                            <div class="card-body">
+                                <form method="post">
+                                    {% csrf_token %}
+
+                                    <div class="row g-3">
+
+                                        <!-- User Info -->
+                                        <div class="col-md-4">
+                                            <label class="form-label">Username</label>
+                                            {{ form.username }}
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Email</label>
+                                            {{ form.email }}
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Country of Origin</label>
+                                            {{ form.country_of_origin }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Password</label>
+                                            {{ form.password }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Confirm Password</label>
+                                            {{ form.confirm_password }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">First Name</label>
+                                            {{ form.first_name }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Last Name</label>
+                                            {{ form.last_name }}
+                                        </div>
+
+                                        <!-- OEM Info -->
+                                        <div class="col-md-6">
+                                            <label class="form-label">Brand Name</label>
+                                            {{ form.brand_name }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Company Name</label>
+                                            {{ form.company_name }}
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="form-label">Address</label>
+                                            {{ form.address }}
+                                        </div>
+
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Verified</label>
+                                            {{ form.is_verified }}
+                                        </div>
+
+                                    </div>
+
+                                    <div class="mt-4 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            Save OEM
+                                        </button>
+                                        <a href="{% url 'oem:oem_list' %}" class="btn btn-secondary">
+                                            Cancel
+                                        </a>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        {% include 'base/footer.html' %}
+
+    </div>
+    <!--end::Page-->
+
+    {% block js %}{% endblock js %}
+</body>
+
+</html>

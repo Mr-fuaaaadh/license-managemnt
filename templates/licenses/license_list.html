@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Licenses</title>
+</head>
+
+<body>
+    <div id="layout-wrapper">
+
+        {% include 'base/headers.html' %}
+        {% include 'base/search_modal.html' %}
+        {% include 'base/sidebar.html' %}
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <div class="card">
+
+
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="card-title mb-0"></h5>
+                            <a href="{% url 'licenses:licenses-add' %}" class="btn btn-primary">
+                                <i class="ri-add-line align-middle me-1"></i> Add License
+                            </a>
+                        </div>
+
+                        <!-- FILTER BAR -->
+                        <form method="get" class="row g-2 mb-3">
+
+                            <div class="col-md-3">
+                                <input type="text" name="search" value="{{ request.GET.search }}" class="form-control"
+                                    placeholder="Search license">
+                            </div>
+
+                            <div class="col-md-2">
+                                <select name="status" class="form-control">
+                                    <option value="">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+
+                            {% if request.user.role == "DISTRIBUTOR" %}
+                            <div class="col-md-3">
+                                <select name="oem" class="form-control">
+                                    <option value="">All OEMs</option>
+                                    {% for oem in oems %}
+                                    <option value="{{ oem.id }}">{{ oem.user.get_full_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            {% endif %}
+
+                            <div class="col-md-2">
+                                <select name="sort" class="form-control">
+                                    <option value="-created_at">Newest</option>
+                                    <option value="license_name">Name A–Z</option>
+                                    <option value="-license_name">Name Z–A</option>
+                                    <option value="selling_price">Price ↑</option>
+                                    <option value="-selling_price">Price ↓</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100">Apply</button>
+                            </div>
+
+                        </form>
+
+                        <!-- TABLE -->
+                        <div class="table-responsive">
+                            <table class="table align-middle text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>License</th>
+                                        <th>OEM</th>
+                                        <th>Validity</th>
+                                        <th>Purchase</th>
+                                        <th>Selling</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for license in licenses %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ license.license_name }}</td>
+                                        <td>{{ license.oem.get_full_name }}</td>
+                                        <td>{{ license.validity_days }} days</td>
+                                        <td>₹{{ license.purchase_price }}</td>
+                                        <td>₹{{ license.selling_price }}</td>
+                                        <td>
+                                            {% if license.is_active %}
+                                            <span class="badge border border-success text-success">Active</span>
+                                            {% else %}
+                                            <span class="badge border border-danger text-danger">Inactive</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <!-- ACTIONS -->
+                                        <td class="text-end">
+                                            {% if request.user.is_authenticated and request.user.role == "DISTRIBUTOR" or request.user.role == "OEM" %}
+
+                                            <!-- UPDATE -->
+                                            <a href="{% url 'licenses:licenses-update' license.id %}"
+                                                class="btn btn-sm btn-light-primary" title="Edit">
+                                                <i class="ri-edit-2-line"></i>
+                                            </a>
+
+                                            <!-- DELETE -->
+                                            <form method="post" action="{% url 'licenses:licenses-delete' license.id %}"
+                                                class="d-inline">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-sm btn-light-danger" title="Delete"
+                                                    onclick="return confirm('Are you sure you want to delete this license?');">
+                                                    <i class="ri-delete-bin-6-line"></i>
+                                                </button>
+                                            </form>
+                                            {% endif %}
+
+                                        </td>
+                                    </tr>
+
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted">
+                                            No licenses found
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- PAGINATION -->
+                        {% if is_paginated %}
+                        <nav class="mt-3">
+                            <ul class="pagination">
+                                {% if page_obj.has_previous %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Prev</a>
+                                </li>
+                                {% endif %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_obj.number }}</span>
+                                </li>
+                                {% if page_obj.has_next %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </nav>
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        {% include 'base/footer.html' %}
+    </div>
+</body>
+
+</html>

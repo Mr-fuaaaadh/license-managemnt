@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Order Details</title>
+</head>
+
+<body>
+    <div id="layout-wrapper">
+
+        {% include 'base/headers.html' %}
+        {% include 'base/search_modal.html' %}
+        {% include 'base/sidebar.html' %}
+
+        <div class="sidebar-backdrop"></div>
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <div class="card">
+
+                    <!-- HEADER -->
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            Order #{{ order.order_id }}
+                        </h5>
+
+                        {% if order.status == "DRAFT" %}
+                        <span class="badge border border-secondary text-secondary">Draft</span>
+                        {% elif order.status == "PENDING" %}
+                        <span class="badge border border-warning text-warning">Pending</span>
+                        {% elif order.status == "CONFIRMED" %}
+                        <span class="badge border border-primary text-primary">Confirmed</span>
+                        {% elif order.status == "PAID" %}
+                        <span class="badge border border-success text-success">Paid</span>
+                        {% else %}
+                        <span class="badge border border-danger text-danger">Cancelled</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body">
+
+                        <!-- CUSTOMER & OEM -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">Customer</label>
+                                <input type="text" class="form-control"
+                                    value="{{ order.customer.get_full_name|default:order.customer.username }}" readonly>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">OEM</label>
+                                <input type="text" class="form-control" value="{{ order.oem.get_full_name }}" readonly>
+                            </div>
+                        </div>
+
+                        <!-- LICENSE ITEMS -->
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>License</th>
+                                        <th>Qty</th>
+                                        <th>Unit Price</th>
+                                        <th>Total</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for item in order.items.all %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+
+                                        <td>
+                                            <div class="fw-semibold">
+                                                {{ item.license.license_name }}
+                                            </div>
+                                            <small class="text-muted">
+                                                {{ item.license.validity_days }} days
+                                            </small>
+                                        </td>
+
+                                        <td>{{ item.quantity }}</td>
+                                        <td>₹ {{ item.unit_price }}</td>
+                                        <td class="fw-semibold">₹ {{ item.subtotal }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="5" class="text-center text-muted">
+                                            No license items found
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- TOTALS -->
+                        <div class="row justify-content-end mt-4">
+                            <div class="col-md-4">
+
+                                <div class="d-flex justify-content-between">
+                                    <span>License Amount</span>
+                                    <span>₹ {{ order.license_amount }}</span>
+                                </div>
+
+                                <div class="d-flex justify-content-between">
+                                    <span>Tax</span>
+                                    <span>₹ {{ order.tax_amount }}</span>
+                                </div>
+
+                                <hr>
+
+                                <div class="d-flex justify-content-between fw-bold fs-5">
+                                    <span>Grand Total</span>
+                                    <span class="text-primary">
+                                        ₹ {{ order.grand_total }}
+                                    </span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- SHIPPING -->
+                        <div class="mt-4">
+                            <h6>Shipping Details</h6>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Recipient</label>
+                                    <input type="text" class="form-control" value="{{ order.shipping_name }}" readonly>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" class="form-control" value="{{ order.shipping_phone }}" readonly>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" value="{{ order.shipping_country }}"
+                                        readonly>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Address</label>
+                                    <textarea class="form-control" rows="2"
+                                        readonly>{{ order.shipping_address }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- ACTIONS -->
+                        <!-- ACTIONS -->
+                        <div class="text-end mt-4">
+
+                            <a href="{% url 'orders:order-list' %}" class="btn btn-light">
+                                ← Back
+                            </a>
+
+                            <!-- CONFIRM -->
+                            {% if order.status == "PENDING" %}
+                            <form method="post" action="{% url 'orders:order-confirm' order.id %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-primary">
+                                    Confirm Order
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            <!-- CANCEL -->
+                            {% if order.status != "PAID" and order.status != "CANCELLED" %}
+                            <form method="post" action="{% url 'orders:order-cancel' order.id %}" class="d-inline"
+                                onsubmit="return confirm('Are you sure you want to cancel this order?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-outline-danger">
+                                    Cancel Order
+                                </button>
+                            </form>
+                            {% endif %}
+
+                        </div>
+
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        {% include 'base/footer.html' %}
+    </div>
+</body>
+
+</html>

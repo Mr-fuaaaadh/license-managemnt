@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Index | Urbix Admin & Dashboards Template </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="Admin & Dashboards Template" name="description" />
+    <meta content="Codebucks" name="author" />
+
+</head>
+
+<body>
+
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+        <!-- Header -->
+        {% include 'base/headers.html' %}
+
+        <!-- Search Modal -->
+        {% include 'base/search_modal.html' %}
+
+        <!-- Sidebar -->
+        {% include 'base/sidebar.html' %}
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <div class="main-breadcrumb d-flex align-items-center my-3 position-relative">
+                    <!-- <h2 class="breadcrumb-title mb-0 flex-grow-1 fs-14">E-Commerce</h2> -->
+                    <div class="flex-shrink-0">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-end mb-0">
+                                <li class="breadcrumb-item"><a href="javascript:void(0)">Dashboard</a></li>
+                                <!-- <li class="breadcrumb-item active" aria-current="page"></li> -->
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xxl-8">
+                        <div class="row h-100">
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-50px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-file-earmark-person-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ total_oem }} <i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5">TOTAL OEM</span>
+                                            <!-- <p class="fs-12 mb-0">Sales Increment Rate</p> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-50px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-bag-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ total_partners }} <i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5">TOTAL PARTNERS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-50px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-people"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ total_customers }} <i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5"> CUSTOMERS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-48px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-bag-check-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ total_orders }}<i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5">TOTAL ORDERS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-48px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-bag-plus-fill"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ cancel_orders }} <i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5">CANCEL ORDERS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-4 col-sm-6">
+                                <div class="card card-h-100">
+                                    <div class="card-body d-flex align-items-center justify-content-around">
+                                        <div
+                                            class="h-48px w-48px position-relative d-flex justify-content-center align-items-center text-primary fs-4 rounded-3 shadow-lg border">
+                                            <i class="bi bi-window-stack"></i>
+                                        </div>
+                                        <div>
+                                            <h3>{{ total_licenses }} <i
+                                                    class="bi bi-graph-up-arrow text-success fw-normal fs-5"></i></h3>
+                                            <span class="fs-5">TOTAL LICENCE</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                   <div class="col-xxl-4">
+                        <div class="card overflow-hidden"
+                            style="
+                                border-radius:16px;
+                                height:100%;
+                                border:none;
+                            ">
+
+                            <div id="feedSlider"
+                                class="carousel slide h-100"
+                                data-bs-ride="carousel">
+
+                                <div class="carousel-inner h-100">
+
+                                    {% for feed in feeds %}
+                                    <div class="carousel-item h-100 {% if forloop.first %}active{% endif %}">
+
+                                        <!-- BACKGROUND IMAGE BOX -->
+                                        <div
+                                            style="
+                                                position:relative;
+                                                min-height:220px;
+                                                height:100%;
+                                                background-image:url('{% if feed.image %}{{ feed.image.url }}{% endif %}');
+                                                background-size:cover;
+                                                background-position:center;
+                                                display:flex;
+                                                align-items:flex-end;
+                                                padding:20px;
+                                            ">
+
+                                            <!-- OVERLAY -->
+                                            <div
+                                                style="
+                                                    position:absolute;
+                                                    inset:0;
+                                                    background:linear-gradient(
+                                                        to top,
+                                                        rgba(0,0,0,0.75),
+                                                        rgba(0,0,0,0.35),
+                                                        rgba(0,0,0,0)
+                                                    );
+                                                ">
+                                            </div>
+
+                                            <!-- CONTENT -->
+                                            <div
+                                                style="
+                                                    position:relative;
+                                                    z-index:2;
+                                                    color:#fff;
+                                                ">
+
+                                                <h5
+                                                    style="
+                                                        font-weight:700;
+                                                        color:#fff;
+                                                        margin-bottom:8px;
+                                                    ">
+                                                    {{ feed.title|truncatechars:40 }}
+                                                </h5>
+
+                                                <p
+                                                    style="
+                                                        font-size:14px;
+                                                        color:rgba(255,255,255,0.9);
+                                                        margin-bottom:12px;
+                                                    ">
+                                                    {{ feed.content|striptags|truncatechars:90 }}
+                                                </p>
+
+                                                <a href="{% url 'dashboard:detail' feed.id %}"
+                                                class="btn btn-light btn-sm"
+                                                style="
+                                                        border-radius:20px;
+                                                        padding:4px 14px;
+                                                        font-size:13px;
+                                                ">
+                                                    Read More
+                                                </a>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+
+                                </div>
+
+                                <!-- CONTROLS -->
+                                <button class="carousel-control-prev" type="button"
+                                        data-bs-target="#feedSlider" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon"
+                                        style="filter:drop-shadow(0 0 6px rgba(0,0,0,0.7));">
+                                    </span>
+                                </button>
+
+                                <button class="carousel-control-next" type="button"
+                                        data-bs-target="#feedSlider" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon"
+                                        style="filter:drop-shadow(0 0 6px rgba(0,0,0,0.7));">
+                                    </span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Latest Order</h4>
+                                <div class="d-flex gap-3 align-items-center">
+                                    <div class="form-icon">
+                                        <input type="text" class="form-control form-control-icon" id="firstNameLayout4"
+                                            placeholder="Search Here ..." required>
+                                        <i class="ri-search-2-line text-muted"></i>
+                                    </div>
+                                    <div class="btn-group">
+                                        <button class="btn btn-outline-primary dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Weekly
+                                        </button>
+                                        <div class="dropdown-menu dropdown-menu-start">
+                                            <a class="dropdown-item" href="javascript:void(0)">Weekly</a>
+                                            <a class="dropdown-item" href="javascript:void(0)">In Transit</a>
+                                            <a class="dropdown-item" href="javascript:void(0)">Delivered</a>
+                                            <a class="dropdown-item" href="javascript:void(0)">Pending</a>
+                                            <a class="dropdown-item" href="javascript:void(0)">Delayed</a>
+                                            <a class="dropdown-item" href="javascript:void(0)">Canceled</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-box table-responsive">
+                                    <table class="table table-hover text-nowrap">
+                                        <thead class="table-light border-0">
+                                            <tr>
+                                                <th>Customer ID</th>
+                                                <th>Email</th>
+                                                <th>Product</th>
+                                                <th>Status</th>
+                                                <th>Tracking</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for order in latest_orders %}
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="checkbox">
+                                                        <img src="{% static 'assets/images/avatar/avatar-1.jpg' %}"
+                                                            class="avatar-sm rounded-2 mx-2" alt="Avatar">
+                                                        {{ order.order_id }}
+                                                    </div>
+                                                </td>
+
+                                                <td>{{ order.customer.email }}</td>
+
+                                                <td>
+                                                    {% for item in order.items.all %}
+                                                    {{ item.license.license_name }}{% if not forloop.last %}, {% endif %}
+                                                    {% endfor %}
+                                                </td>
+
+                                                <td>
+                                                    {% if order.status == "PENDING" %}
+                                                    <span
+                                                        class="badge bg-warning-subtle text-warning border border-warning">
+                                                        Pending
+                                                    </span>
+                                                    {% elif order.status == "CONFIRMED" %}
+                                                    <span
+                                                        class="badge bg-primary-subtle text-primary border border-primary">
+                                                        Confirmed
+                                                    </span>
+                                                    {% elif order.status == "PAID" %}
+                                                    <span
+                                                        class="badge bg-success-subtle text-success border border-success">
+                                                        Paid
+                                                    </span>
+                                                    {% elif order.status == "CANCELLED" %}
+                                                    <span
+                                                        class="badge bg-danger-subtle text-danger border border-danger">
+                                                        Cancelled
+                                                    </span>
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    ₹ {{ order.grand_total }}
+                                                </td>
+
+                                                <td>
+                                                    <div class="dropdown dropdown-menu-end">
+                                                        <button class="btn p-0" type="button" data-bs-toggle="dropdown">
+                                                            <i class="bi bi-three-dots"></i>
+                                                        </button>
+                                                        <ul class="dropdown-menu">
+                                                            <li>
+                                                                <a class="dropdown-item"
+                                                                    href="{% url 'orders:order-detail' order.id %}">
+                                                                    View
+                                                                </a>
+                                                            </li>
+
+                                                            {% if order.status == "PENDING" %}
+                                                            <li>
+                                                                <a class="dropdown-item text-success"
+                                                                    href="{% url 'orders:order-confirm' order.id %}">
+                                                                    Confirm
+                                                                </a>
+                                                            </li>
+                                                            {% endif %}
+
+                                                            {% if order.status != "CANCELLED" %}
+                                                            <li>
+                                                                <a class="dropdown-item text-danger"
+                                                                    href="{% url 'orders:order-cancel' order.id %}">
+                                                                    Cancel
+                                                                </a>
+                                                            </li>
+                                                            {% endif %}
+                                                        </ul>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">
+                                                    No recent orders found
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>Average Order Value</h4>
+                                <div class="d-flex align-items-center">
+                                    <ul class="nav nav-pills me-3" id="pills-tab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="average-line-tab" data-bs-toggle="pill"
+                                                data-bs-target="#average-line" type="button" role="tab"
+                                                aria-controls="average-line" aria-selected="true">Line</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="average-bar-tab" data-bs-toggle="pill"
+                                                data-bs-target="#average-bar" type="button" role="tab"
+                                                aria-controls="average-bar" aria-selected="false">Bar</button>
+                                        </li>
+                                    </ul>
+                                    <div class="dropdown">
+                                        <a href="javascript:void(0)" data-bs-toggle="dropdown" class="text-muted">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </a>
+                                        <ul class="dropdown-menu dropdown-menu-start">
+                                            <li><a class="dropdown-item" href="javascript:void(0)">This Week</a></li>
+                                            <li><a class="dropdown-item" href="javascript:void(0)">This Month</a></li>
+                                            <li><a class="dropdown-item" href="javascript:void(0)">This Year</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade show active" role="tabpanel"
+                                        aria-labelledby="pills-home-tab" tabindex="0" id="average-line"
+                                        class="apexcharts-container"></div>
+                                    <div class="tab-pane fade" id="average-bar" role="tabpanel"
+                                        aria-labelledby="average-bar-tab" tabindex="0"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4">
+                        <div class="card card-h-50">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h4 class="mb-0">Recent Activities</h4>
+                                <a href="" class="link">View All</a>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="activity-feed">
+
+                                    {% for log in recent_activities %}
+                                    <div class="d-flex align-items-start mb-4">
+
+                                        <!-- ICON -->
+                                        <div class="flex-shrink-0">
+                                            {% if log.action_flag == 1 %}
+                                                <span class="avatar-xs rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center">
+                                                    <i class="ri-add-line"></i>
+                                                </span>
+                                            {% elif log.action_flag == 2 %}
+                                                <span class="avatar-xs rounded-circle bg-warning-subtle text-warning d-flex align-items-center justify-content-center">
+                                                    <i class="ri-edit-2-line"></i>
+                                                </span>
+                                            {% else %}
+                                                <span class="avatar-xs rounded-circle bg-danger-subtle text-danger d-flex align-items-center justify-content-center">
+                                                    <i class="ri-delete-bin-6-line"></i>
+                                                </span>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- CONTENT -->
+                                        <div class="ms-3 flex-grow-1">
+                                            <p class="mb-1 fw-semibold">
+                                                {{ log.user.get_full_name|default:log.user.username }}
+                                            </p>
+
+                                            <p class="mb-1 text-muted small">
+                                                {% if log.action_flag == 1 %}Added{% elif log.action_flag == 2 %}Updated{% else %}Deleted{% endif %}
+                                                {{ log.content_type.model|capfirst }}
+                                                <strong>{{ log.object_repr }}</strong>
+                                            </p>
+
+                                            <small class="text-muted">
+                                                <i class="ri-time-line"></i>
+                                                {{ log.action_time|timesince }} ago
+                                            </small>
+                                        </div>
+
+                                    </div>
+                                    {% empty %}
+                                        <p class="text-muted text-center mb-0">
+                                            No recent activities found
+                                        </p>
+                                    {% endfor %}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Submit Section -->
+        </main>
+        {% include 'base/footer.html' %}
+        <!-- END Footer -->
+    </div>
+    <!-- END page -->
+
+</body>
+
+</html>

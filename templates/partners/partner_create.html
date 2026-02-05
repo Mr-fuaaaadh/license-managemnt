@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Add Partner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+    {% block css %}{% endblock css %}
+</head>
+
+<body>
+    <!--begin::App-->
+    <div id="layout-wrapper">
+
+        <!-- Header -->
+        {% include 'base/headers.html' %}
+
+        <!-- Search Modal -->
+        {% include 'base/search_modal.html' %}
+
+        <!-- Sidebar -->
+        {% include 'base/sidebar.html' %}
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-h-100">
+
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0">ADD PARTNER</h5>
+                                <a href="{% url 'oem:partner_list' %}" class="btn btn-light">
+                                    <i class="bi bi-arrow-left me-1"></i>Back to List
+                                </a>
+                            </div>
+
+                            <div class="card-body">
+                                {% if messages %}
+                                <div class="container-fluid mt-3">
+                                    {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                                        role="alert">
+                                        <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+
+                                <form method="post" id="partnerForm">
+                                    {% csrf_token %}
+
+                                    <div class="row g-3">
+                                        
+                                        {% if form.non_field_errors %}
+                                        <div class="alert alert-danger">
+                                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                            {{ form.non_field_errors }}
+                                        </div>
+                                        {% endif %}
+
+                                        <!-- User Info Section -->
+                                        <div class="col-12">
+                                            <h6 class="border-bottom pb-2 mb-3">Account Information</h6>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Username <span class="text-danger">*</span></label>
+                                            {{ form.username }}
+                                            {% if form.username.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.username.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                            {% if form.username.help_text %}
+                                            <div class="form-text">{{ form.username.help_text }}</div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                            {{ form.email }}
+                                            {% if form.email.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.email.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Password <span class="text-danger">*</span></label>
+                                            {{ form.password }}
+                                            {% if form.password.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.password.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                                            {{ form.confirm_password }}
+                                            {% if form.confirm_password.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.confirm_password.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <!-- Personal Information -->
+                                        <div class="col-12 mt-4">
+                                            <h6 class="border-bottom pb-2 mb-3">Personal Information</h6>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">First Name</label>
+                                            {{ form.first_name }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Last Name</label>
+                                            {{ form.last_name }}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Contact Number</label>
+                                            {{ form.contact_number }}
+                                        </div>
+
+                                        <!-- Company Information -->
+                                        <div class="col-12 mt-4">
+                                            <h6 class="border-bottom pb-2 mb-3">Company Information</h6>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Company Name <span class="text-danger">*</span></label>
+                                            {{ form.company_name }}
+                                            {% if form.company_name.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.company_name.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">GST No</label>
+                                            {{ form.gst_number }}
+                                            <div class="form-text">15-character GST number</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">PAN No</label>
+                                            {{ form.pan_number }}
+                                            <div class="form-text">10-character PAN number</div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Registered Address</label>
+                                            {{ form.registered_address }}
+                                            <div class="form-text">Complete business address</div>
+                                        </div>
+
+                                        <!-- Status & Agreement -->
+                                        <div class="col-12 mt-4">
+                                            <h6 class="border-bottom pb-2 mb-3">Status & Agreement</h6>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-check form-switch">
+                                                {{ form.is_verified }}
+                                                <label class="form-check-label" for="{{ form.is_verified.id_for_label }}">
+                                                    Verified Partner
+                                                </label>
+                                            </div>
+                                            <div class="form-text">Enable if partner is pre-verified</div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-check">
+                                                {{ form.terms_approved }}
+                                                <label class="form-check-label" for="{{ form.terms_approved.id_for_label }}">
+                                                    I agree to the <a href="#" class="text-primary">Partner Terms & Conditions</a>, 
+                                                    <a href="#" class="text-primary">Privacy Policy</a>, and confirm that all 
+                                                    provided information is accurate.
+                                                </label>
+                                            </div>
+                                            {% if form.terms_approved.errors %}
+                                            <div class="text-danger small mt-1">
+                                                {% for error in form.terms_approved.errors %}
+                                                <i class="bi bi-exclamation-circle"></i> {{ error }}
+                                                {% endfor %}
+                                            </div>
+                                            {% endif %}
+                                        </div>
+
+                                    </div>
+
+                                    <div class="mt-4 d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary px-4">
+                                            <i class="bi bi-check-circle me-1"></i>Save Partner
+                                        </button>
+                                        <a href="{% url 'oem:partner_list' %}" class="btn btn-secondary px-4">
+                                            <i class="bi bi-x-circle me-1"></i>Cancel
+                                        </a>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        {% include 'base/footer.html' %}
+
+    </div>
+    <!--end::Page-->
+
+    {% block js %}
+    <script>
+        // Form validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('partnerForm');
+            
+            form.addEventListener('submit', function(e) {
+                // Check if terms are approved
+                const termsCheckbox = document.querySelector('#{{ form.terms_approved.id_for_label }}');
+                if (termsCheckbox && !termsCheckbox.checked) {
+                    e.preventDefault();
+                    alert('Please agree to the Terms & Conditions before submitting.');
+                    termsCheckbox.focus();
+                    return false;
+                }
+                
+                // Check password confirmation
+                const password = document.querySelector('#{{ form.password.id_for_label }}');
+                const confirmPassword = document.querySelector('#{{ form.confirm_password.id_for_label }}');
+                
+                if (password && confirmPassword && password.value !== confirmPassword.value) {
+                    e.preventDefault();
+                    alert('Passwords do not match. Please check and try again.');
+                    confirmPassword.focus();
+                    return false;
+                }
+            });
+        });
+    </script>
+    {% endblock js %}
+</body>
+
+</html>

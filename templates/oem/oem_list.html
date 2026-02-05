@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Basic Tables | Urbix Admin & Dashboards Template </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="Admin & Dashboards Template" name="description" />
+    <meta content="Codebucks" name="author" />
+
+    {% block css %}{% endblock css %}
+</head>
+
+<body>
+    <!--begin::App-->
+    <div id="layout-wrapper">
+
+        <!-- Begin Header -->
+        {% include 'base/headers.html' %}
+        <!-- END Header -->
+
+        <!-- Search Modal -->
+        {% include 'base/search_modal.html' %}
+        <!-- End Search Modal -->
+
+
+        <!-- Begin Sidebar -->
+        {% include 'base/sidebar.html' %}
+        <!-- END Sidebar -->
+
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <main class="app-wrapper">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-xl-12">
+                        <div class="card card-h-100">
+                            <!--start:: Card Body -->
+                            <div class="card-body">
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0"></h5>
+                                    <a href="{% url 'oem:oem_create' %}" class="btn btn-primary">
+                                        <i class="ri-add-line align-middle me-1"></i> Add
+                                    </a>
+                                </div>
+
+                                <!-- Search & Filter Bar -->
+                                <form method="get" class="row g-3 mb-3 align-items-end">
+
+                                    <!-- Search -->
+                                    <div class="col-md-4">
+                                        <label class="form-label">Search</label>
+                                        <input type="text" name="q" class="form-control"
+                                            placeholder="Search OEM, Company, Email" value="{{ request.GET.q }}">
+                                    </div>
+
+                                    <!-- Country Filter -->
+                                    <div class="col-md-3">
+                                        <label class="form-label">Country</label>
+                                        <select name="country" class="form-select">
+                                            <option value="">All Countries</option>
+                                            {% for c in countries %}
+                                            <option value="{{ c }}" {% if request.GET.country == c %}selected{% endif %}>
+                                                {{ c }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+
+                                    <!-- Verified Filter -->
+                                    <div class="col-md-2">
+                                        <label class="form-label">Verified</label>
+                                        <select name="verified" class="form-select">
+                                            <option value="">All</option>
+                                            <option value="1" {% if request.GET.verified == "1" %}selected{% endif %}>Yes
+                                            </option>
+                                            <option value="0" {% if request.GET.verified == "0" %}selected{% endif %}>No
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Sort -->
+                                    <div class="col-md-2">
+                                        <label class="form-label">Sort By</label>
+                                        <select name="sort" class="form-select">
+                                            <option value="">Default</option>
+                                            <option value="name" {% if request.GET.sort == "name" %}selected{% endif %}>
+                                                Name</option>
+                                            <option value="company" {% if request.GET.sort == "company" %}selected{% endif %}>Company</option>
+                                            <option value="created" {% if request.GET.sort == "created" %}selected{% endif %}>Newest</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="col-md-1 d-grid">
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="ri-search-line"></i>
+                                        </button>
+                                    </div>
+
+                                </form>
+
+                                <!-- start:: Bordered Table -->
+                                <div class="table-responsive" data-simplebar>
+                                    <table class="table text-nowrap table-bordered mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">Brand Name</th>
+                                                <th scope="col">Company Name</th>
+                                                <th class="col">Email</th>
+                                                <th scope="col">Country</th>
+                                                <th scope="col">Verified</th>
+                                                <th scope="col">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for oem in oems %}
+                                            <tr>
+                                                <td class="fw-medium">{{ forloop.counter }}</td>
+                                                <td>{{ oem.user.username }}</td>
+                                                <td>{{ oem.brand_name }}</td>
+                                                <td>{{ oem.company_name }}</td>
+                                                <td>{{ oem.user.email }}</td>
+                                                <td>{{ oem.country_of_origin }}</td>
+                                                <td>
+                                                    {% if oem.is_verified %}
+                                                    <span class="badge bg-success">Verified</span>
+                                                    {% else %}
+                                                    <span class="badge bg-warning">Pending</span>
+                                                    {% endif %}
+                                                </td>
+                                                <td>
+                                                    <div class="hstack gap-2">
+
+                                                        <!-- Edit -->
+                                                        <a href="{% url 'oem:oem_update' oem.user.pk %}"
+                                                        class="btn btn-light-primary border-primary icon-btn-sm"
+                                                        data-bs-toggle="tooltip" title="Edit">
+                                                            <i class="ri-edit-2-line"></i>
+                                                        </a>
+
+                                                        <!-- Add License -->
+                                                        <a href="{% url 'licenses:licenses-add' %}"
+                                                        class="btn btn-light-success border-success icon-btn-sm"
+                                                        data-bs-toggle="tooltip" title="Add License">
+                                                            <i class="ri-key-2-line"></i>
+                                                        </a>
+
+                                                        <!-- Delete -->
+                                                        <form method="post" action="{% url 'oem:oem_delete' oem.user.pk %}">
+                                                            {% csrf_token %}
+                                                            <button class="btn btn-light-danger border-danger icon-btn-sm"
+                                                                    data-bs-toggle="tooltip" title="Delete">
+                                                                <i class="ri-delete-bin-line"></i>
+                                                            </button>
+                                                        </form>
+
+                                                    </div>
+                                                </td>
+
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="8" class="text-center text-muted">
+                                                    No OEM records found
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    {% if is_paginated %}
+                                    <nav class="mt-4">
+                                        <ul class="pagination justify-content-end">
+
+                                            <!-- Previous -->
+                                            {% if page_obj.has_previous %}
+                                            <li class="page-item">
+                                                <a class="page-link"
+                                                    href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                    &laquo;
+                                                </a>
+                                            </li>
+                                            {% else %}
+                                            <li class="page-item disabled">
+                                                <span class="page-link">&laquo;</span>
+                                            </li>
+                                            {% endif %}
+
+                                            <!-- Page Numbers -->
+                                            {% for num in paginator.page_range %}
+                                            {% if page_obj.number == num %}
+                                            <li class="page-item active">
+                                                <span class="page-link">{{ num }}</span>
+                                            </li>
+                                            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                                <li class="page-item">
+                                                <a class="page-link"
+                                                    href="?page={{ num }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                    {{ num }}
+                                                </a>
+                                                </li>
+                                                {% endif %}
+                                                {% endfor %}
+
+                                                <!-- Next -->
+                                                {% if page_obj.has_next %}
+                                                <li class="page-item">
+                                                    <a class="page-link"
+                                                        href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                        &raquo;
+                                                    </a>
+                                                </li>
+                                                {% else %}
+                                                <li class="page-item disabled">
+                                                    <span class="page-link">&raquo;</span>
+                                                </li>
+                                                {% endif %}
+
+                                        </ul>
+                                    </nav>
+                                    {% endif %}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Begin Footer -->
+        {% include 'base/footer.html' %}
+        <!-- END Footer -->
+    </div>
+    <!-- End Begin page -->
+
+    {% block js %}{% endblock js %}
+
+</body>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>UI Form Layout | Urbix Admin & Dashboards Template </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="Admin & Dashboards Template" name="description" />
+    <meta content="Codebucks" name="author" />
+
+
+</head>
+
+<body>
+    <!--begin::App-->
+    <div id="layout-wrapper">
+        <!-- Begin Header -->
+
+
+        {% include 'base/headers.html' %}
+        {% include 'base/search_modal.html' %}
+        {% include 'base/sidebar.html' %}
+
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <main class="app-wrapper">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-xl-12">
+                        <div class="card card-h-100">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Licence Update</h5>
+                            </div>
+                            <div class="card-body">
+                                
+                                <form method="post" novalidate>
+                                    {% csrf_token %}
+
+                                    {% for field in form %}
+                                    <div class="mb-3">
+                                        <label class="form-label">{{ field.label }}</label>
+                                        {{ field }}
+
+                                        {% if field.errors %}
+                                        <div class="text-danger small mt-1">
+                                            {{ field.errors|striptags }}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    {% endfor %}
+
+                                    <button type="submit" class="btn btn-primary">
+                                        Create Customer
+                                    </button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div><!--End row-->
+            </div><!--End container-fluid-->
+        </main><!--End app-wrapper-->
+
+
+        <!-- END scroll top --> <!-- Begin Footer -->
+        {% include 'base/footer.html' %}
+        <!-- END Footer -->
+    </div>
+    <!--end::Page-->
+</body>
+
+</html>

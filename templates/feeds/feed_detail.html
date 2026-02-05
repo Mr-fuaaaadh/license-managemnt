@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>{{ feed.title }} | Feed Detail</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'base/css-js.html' %}
+</head>
+
+<body>
+    <div id="layout-wrapper">
+
+        {% include 'base/headers.html' %}
+        {% include 'base/search_modal.html' %}
+        {% include 'base/sidebar.html' %}
+
+        <main class="app-wrapper">
+            <div class="container-fluid">
+
+                <!-- Breadcrumb -->
+                <div class="main-breadcrumb d-flex align-items-center my-3">
+                    <h2 class="breadcrumb-title mb-0 flex-grow-1 fs-14">Feed Detail</h2>
+                    <nav>
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item">
+                                <a href="{% url 'dashboard:dashboard' %}">Dashboard</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a href="{% url 'dashboard:list' %}">Feeds</a>
+                            </li>
+                            <li class="breadcrumb-item active">{{ feed.title|truncatechars:20 }}</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- Feed Card -->
+                <div class="row">
+                    <div class="col-xl-8 col-lg-10 col-md-12 mx-auto">
+                        <div class="card">
+
+                            {% if feed.image %}
+                            <img src="{{ feed.image.url }}" class="card-img-top img-fluid" alt="Feed Image">
+                            {% endif %}
+
+                            <div class="card-body">
+
+                                <h3 class="card-title mb-2">
+                                    {{ feed.title }}
+                                </h3>
+
+                                <div class="d-flex gap-3 text-muted small mb-3">
+                                    <span>
+                                        <i class="ri-calendar-line"></i>
+                                        {{ feed.created_at|date:"d M Y, h:i A" }}
+                                    </span>
+
+                                    {% if feed.created_by %}
+                                    <span>
+                                        <i class="ri-user-line"></i>
+                                        {{ feed.created_by.get_full_name|default:feed.created_by.username }}
+                                    </span>
+                                    {% endif %}
+
+                                    {% if feed.is_active %}
+                                    <span class="badge bg-success-subtle text-success">Active</span>
+                                    {% else %}
+                                    <span class="badge bg-danger-subtle text-danger">Inactive</span>
+                                    {% endif %}
+                                </div>
+
+                                <hr>
+
+                                <!-- Feed Content -->
+                                <div class="feed-content">
+                                    {{ feed.content|safe }}
+                                </div>
+
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="card-footer d-flex justify-content-between">
+                                <a href="{% url 'dashboard:list' %}" class="btn btn-light">
+                                    <i class="ri-arrow-left-line"></i> Back
+                                </a>
+
+                                <div class="d-flex gap-2">
+                                    <a href="{% url 'dashboard:detail' feed.id %}" class="btn btn-outline-primary">
+                                        <i class="ri-edit-2-line"></i> Edit
+                                    </a>
+
+                                    <form method="post" action="{% url 'dashboard:delete' feed.id %}">
+                                        {% csrf_token %}
+                                        <button class="btn btn-outline-danger"
+                                            onclick="return confirm('Are you sure you want to delete this feed?')">
+                                            <i class="ri-delete-bin-6-line"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        {% include 'base/footer.html' %}
+    </div>
+</body>
+
+</html>

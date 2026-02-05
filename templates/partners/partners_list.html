@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+{% load static %}
+{% include 'base/css-js.html' %}
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Basic Tables | Urbix Admin & Dashboards Template </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="Admin & Dashboards Template" name="description" />
+    <meta content="Codebucks" name="author" />
+
+    {% block css %} {% endblock %}
+
+
+</head>
+
+<body>
+    <div id="layout-wrapper">
+        <!-- Begin Header -->
+        {% include "base/headers.html" %}
+        <!-- END Header -->
+
+        <!-- Search Modal -->
+        {% include "base/search_modal.html" %}
+        <!-- End Search Modal -->
+
+        {% include "base/sidebar.html" %}
+
+        <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+        <main class="app-wrapper">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-12 col-xl-12">
+                        <div class="card card-h-100">
+                            <!--start::card-->
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"> PARTNERS LIST </h5>
+                            </div>
+                            <div class="card-body">
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0"></h5>
+                                    <a href="{% url 'oem:partner_create' %}" class="btn btn-primary">
+                                        <i class="ri-add-line align-middle me-1"></i> Add
+                                    </a>
+                                </div>
+
+                                <form method="get" class="row g-3 mb-4 align-items-end">
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">Search</label>
+                                        <input type="text"
+                                            name="q"
+                                            class="form-control"
+                                            placeholder="Company / Email / GST"
+                                            value="{{ request.GET.q }}">
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="form-label">Verified</label>
+                                        <select name="verified" class="form-select">
+                                            <option value="">All</option>
+                                            <option value="1" {% if request.GET.verified == "1" %}selected{% endif %}>
+                                                Yes
+                                            </option>
+                                            <option value="0" {% if request.GET.verified == "0" %}selected{% endif %}>
+                                                No
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="form-label">Sort</label>
+                                        <select name="sort" class="form-select">
+                                            <option value="">Default</option>
+                                            <option value="name" {% if request.GET.sort == "name" %}selected{% endif %}>
+                                                Company
+                                            </option>
+                                            <option value="created" {% if request.GET.sort == "created" %}selected{% endif %}>
+                                                Newest
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-2 d-grid">
+                                        <button class="btn btn-primary">
+                                            <i class="ri-search-line"></i> Apply
+                                        </button>
+                                    </div>
+
+                                </form>
+
+
+                                <div class="table-responsive" data-simplebar>
+                                    <table class="table text-nowrap align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">ID</th>
+                                                <th scope="col">Username</th>
+                                                <th scope="col">Company</th>
+                                                <th scope="col">Email</th>
+                                                <th scope="col">Contact</th>
+                                                <th scope="col">GST</th>
+                                                <th scope="col">Verified</th>
+                                                <th scope="col">Created at</th>
+                                                <th class="col">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for partner in partners %}
+                                            <tr>
+                                                <td>{{ forloop.counter }}</td>
+                                                <td> {{ partner.user.username }}</td>
+                                                <td>{{ partner.company_name }}</td>
+                                                <td>{{ partner.user.email }}</td>
+                                                <td>{{ partner.contact_number }}</td>
+                                                <td>{{ partner.gst_number }}</td>
+
+
+                                                <td>
+                                                    {% if partner.is_verified %}
+                                                    <span class="badge bg-success">Verified</span>
+                                                    {% else %}
+                                                    <span class="badge bg-warning">Pending</span>
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {{ partner.created_at|date:"d M Y" }}
+                                                </td>
+                                                <td>
+                                                    <div class="hstack gap-2">
+                                                        <a href="{% url 'oem:partner_update' partner.user.id %}"
+                                                            class="btn btn-light-primary border-primary icon-btn-sm"
+                                                            data-bs-toggle="tooltip" title="Edit">
+                                                            <i class="ri-edit-2-line"></i>
+                                                        </a>
+
+                                                        <form method="post" action="{% url 'oem:partner_delete' partner.user.id  %}">
+                                                            {% csrf_token %}
+                                                            <button class="btn btn-light-danger border-danger icon-btn-sm" title="Delete">
+                                                                <i class="ri-delete-bin-line"></i>
+                                                            </button>
+                                                        </form>
+
+
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">
+                                                    No partners found
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+
+                                    </table>
+
+                                    {% if is_paginated %}
+                                        <nav class="mt-4">
+                                            <ul class="pagination justify-content-end">
+
+                                                {% if page_obj.has_previous %}
+                                                <li class="page-item">
+                                                    <a class="page-link"
+                                                    href="?page={{ page_obj.previous_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                        &laquo;
+                                                    </a>
+                                                </li>
+                                                {% endif %}
+
+                                                {% for num in paginator.page_range %}
+                                                    {% if page_obj.number == num %}
+                                                        <li class="page-item active">
+                                                            <span class="page-link">{{ num }}</span>
+                                                        </li>
+                                                    {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                                                        <li class="page-item">
+                                                            <a class="page-link"
+                                                            href="?page={{ num }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                                {{ num }}
+                                                            </a>
+                                                        </li>
+                                                    {% endif %}
+                                                {% endfor %}
+
+                                                {% if page_obj.has_next %}
+                                                <li class="page-item">
+                                                    <a class="page-link"
+                                                    href="?page={{ page_obj.next_page_number }}&{{ request.GET.urlencode|cut:'page=' }}">
+                                                        &raquo;
+                                                    </a>
+                                                </li>
+                                                {% endif %}
+
+                                            </ul>
+                                        </nav>
+                                        {% endif %}
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <!-- Begin Footer -->
+        {% include "base/footer.html" %}
+        <!-- END Footer -->
+    </div>
+
+
+    {% block js %} {% endblock %}
+
+</body>
+
+</html>
